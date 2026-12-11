@@ -1,4 +1,4 @@
-name: CI
+name: Logi-CI
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-test:
-    name: Build & Test (.NET 8)
+    name: Build & Test (.NET 10)
     runs-on: ubuntu-latest
 
     steps:
@@ -22,7 +22,7 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
 
       - name: Cache NuGet packages
         uses: actions/cache@v4
@@ -66,7 +66,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfiles/TransportService.Dockerfile
+          file: ./Dockerfiles/Dockerfile.TransportService
           push: true
           tags: ghcr.io/${{ github.repository }}/Transport-service:latest
 
@@ -74,7 +74,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfiles/TrackingService.Dockerfile
+          file: ./Dockerfiles/Dockerfile.TrackingService
           push: true
           tags: ghcr.io/${{ github.repository }}/tracking-service:latest
 
@@ -82,6 +82,6 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfiles/NotificationService.Dockerfile
+          file: ./Dockerfiles/Dockerfile.NotificationService
           push: true
           tags: ghcr.io/${{ github.repository }}/notification-service:latest
