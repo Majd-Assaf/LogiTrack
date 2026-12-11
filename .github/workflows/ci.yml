@@ -68,7 +68,7 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.TransportService
           push: true
-          tags: ghcr.io/${{ github.repository_owner | lower }}/logitrack/transport-service:latest
+          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/transport-service:latest
 
       - name: Build & Push Tracking Service
         uses: docker/build-push-action@v6
@@ -76,7 +76,7 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.TrackingService
           push: true
-          tags: ghcr.io/${{ github.repository_owner | lower }}/logitrack/tracking-service:latest
+          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/tracking-service:latest
 
       - name: Build & Push Notification Service
         uses: docker/build-push-action@v6
@@ -84,4 +84,4 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.NotificationService
           push: true
-          tags: ghcr.io/${{ github.repository_owner | lower }}/logitrack/notification-service:latest
+          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/notification-service:latest
