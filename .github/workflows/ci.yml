@@ -62,13 +62,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set lower case owner name
+        id: set-owner
+        run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
+
       - name: Build & Push Transport Service
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfiles/Dockerfile.TransportService
           push: true
-          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/transport-service:latest
+          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/transport-service:latest
 
       - name: Build & Push Tracking Service
         uses: docker/build-push-action@v6
@@ -76,7 +80,7 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.TrackingService
           push: true
-          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/tracking-service:latest
+          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/tracking-service:latest
 
       - name: Build & Push Notification Service
         uses: docker/build-push-action@v6
@@ -84,4 +88,4 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.NotificationService
           push: true
-          tags: ghcr.io/${{ toLowerCase(github.repository_owner) }}/logitrack/notification-service:latest
+          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/notification-service:latest
