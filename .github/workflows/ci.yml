@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  contents: write
 
 jobs:
   build-test:
@@ -39,10 +39,15 @@ jobs:
       - name: Build solution
         run: dotnet build LogiTrack.sln --no-restore --configuration Release
 
-      - name: Run Tests
+      
+
+  test:
+   steps:
+    - name: Run Tests
         run: dotnet test LogiTrack.sln --no-build --configuration Release --collect:"XPlat Code Coverage"
         env:
           DOTNET_ENVIRONMENT: Test
+
 
   docker-build:
     name: Build Docker Images
@@ -63,17 +68,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set lower case owner name
-        id: set-owner
-        run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
-
       - name: Build & Push Transport Service
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfiles/Dockerfile.TransportService
           push: true
-          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/transport-service:latest
+          tags: ghcr.io/${{ github.repository_owner }}/logitrack/transport-service:latest
 
       - name: Build & Push Tracking Service
         uses: docker/build-push-action@v6
@@ -81,7 +82,7 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.TrackingService
           push: true
-          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/tracking-service:latest
+          tags: ghcr.io/${{ github.repository_owner }}/logitrack/tracking-service:latest
 
       - name: Build & Push Notification Service
         uses: docker/build-push-action@v6
@@ -89,4 +90,4 @@ jobs:
           context: .
           file: ./Dockerfiles/Dockerfile.NotificationService
           push: true
-          tags: ghcr.io/${{ env.OWNER_LC }}/logitrack/notification-service:latest
+          tags: ghcr.io/${{ github.repository_owner }}/logitrack/notification-service:latest
