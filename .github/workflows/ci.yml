@@ -47,7 +47,7 @@ jobs:
         run: dotnet restore LogiTrack.sln
 
       - name: Run Tests
-        run: dotnet test LogiTrack.sln --no-build --configuration Release --collect:"XPlat Code Coverage"
+        run: dotnet test LogiTrack.sln --configuration Release --collect:"XPlat Code Coverage"
         env:
           DOTNET_ENVIRONMENT: Test
 
