@@ -63,3 +63,6 @@ yarn-error.log
 
 # Ignore GitHub workflow cache
 .github/.cache/
+
+# md files
+.md
