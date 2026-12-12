@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-test:
-    name: Build & Test (.NET 10)
+    name: Build (.NET 10)
     runs-on: ubuntu-latest
 
     steps:
@@ -42,11 +42,14 @@ jobs:
       
 
   test:
+   name: test (.NET 10)
+   runs-on: ubuntu-latest
+
    steps:
-    - name: Run Tests
+      - name: Run Tests
         run: dotnet test LogiTrack.sln --no-build --configuration Release --collect:"XPlat Code Coverage"
         env:
-          DOTNET_ENVIRONMENT: Test
+            DOTNET_ENVIRONMENT: Test
 
 
   docker-build:
