@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  contents: write
+  packages: write
 
 jobs:
   build-test:
